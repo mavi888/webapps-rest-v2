@@ -1,0 +1,14 @@
+{
+  "name": "todo-webapp",
+  "deploy": {
+    "install": "npm install",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  // Single-page app: any unknown path is served by index.html
+  "spa_fallback": "/index.html",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}

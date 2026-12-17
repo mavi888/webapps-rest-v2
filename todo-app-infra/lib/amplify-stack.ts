@@ -31,7 +31,7 @@ export class AmplifyHostingStack extends Stack {
 		// Vite only exposes to the browser the variables that start with VITE_
 		const environmentVariables = Object.entries({
 			REGION: this.region,
-			VITE_IS_MOCK: 'true',
+			VITE_IS_MOCK: 'false',
 			VITE_USER_POOL_ID: props.userPoolId,
 			VITE_USER_POOL_CLIENT_ID: props.userPoolClientId,
 			VITE_IDENTITY_POOL_ID: props.identityPoolId,

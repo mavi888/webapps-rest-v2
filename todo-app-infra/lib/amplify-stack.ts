@@ -4,6 +4,9 @@ import { Construct } from "constructs";
 
 interface AmplifyStackProps extends StackProps {
 	readonly repositoryUrl: string;
+	readonly userPoolId: string;
+	readonly userPoolClientId: string;
+	readonly identityPoolId: string;
 }
 
 export class AmplifyHostingStack extends Stack {
@@ -29,6 +32,9 @@ export class AmplifyHostingStack extends Stack {
 		const environmentVariables = Object.entries({
 			REGION: this.region,
 			VITE_IS_MOCK: 'true',
+			VITE_USER_POOL_ID: props.userPoolId,
+			VITE_USER_POOL_CLIENT_ID: props.userPoolClientId,
+			VITE_IDENTITY_POOL_ID: props.identityPoolId,
 		}).map(([key, value]) => ({ key, value, type: 'PLAINTEXT' }));
 
 		const environment = {

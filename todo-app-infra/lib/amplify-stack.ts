@@ -28,6 +28,7 @@ export class AmplifyHostingStack extends Stack {
 		// Vite only exposes to the browser the variables that start with VITE_
 		const environmentVariables = Object.entries({
 			REGION: this.region,
+			VITE_IS_MOCK: 'true',
 		}).map(([key, value]) => ({ key, value, type: 'PLAINTEXT' }));
 
 		const environment = {

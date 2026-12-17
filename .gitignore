@@ -3,3 +3,4 @@ demo-amplify.zip
 initial-todo-app/node_modules/
 todo-app-infra/.env
 todo-app-infra/package-lock.json
+.vscode/settings.json

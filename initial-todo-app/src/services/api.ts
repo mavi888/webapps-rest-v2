@@ -5,6 +5,11 @@ import * as mockApi from './mockApi';
 
 const IS_MOCK = config.isMock; // Toggle this to switch between mock and real API
 
+import { Amplify } from 'aws-amplify';
+import awsconfig from './aws-config';
+
+Amplify.configure(awsconfig);
+
 // Real API implementation using Amplify Auth
 const realApi = {
   async loginUser(email: string, password: string) {

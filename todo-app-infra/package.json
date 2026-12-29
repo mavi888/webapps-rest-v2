@@ -18,8 +18,10 @@
     "typescript": "~7.0.2"
   },
   "dependencies": {
+    "@types/aws-lambda": "^8.10.166",
     "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.5.0",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "esbuild": "^0.28.2"
   }
 }

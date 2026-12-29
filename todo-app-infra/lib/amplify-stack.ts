@@ -7,6 +7,7 @@ interface AmplifyStackProps extends StackProps {
 	readonly userPoolId: string;
 	readonly userPoolClientId: string;
 	readonly identityPoolId: string;
+	readonly serverURL: string;
 }
 
 export class AmplifyHostingStack extends Stack {
@@ -35,6 +36,7 @@ export class AmplifyHostingStack extends Stack {
 			VITE_USER_POOL_ID: props.userPoolId,
 			VITE_USER_POOL_CLIENT_ID: props.userPoolClientId,
 			VITE_IDENTITY_POOL_ID: props.identityPoolId,
+			VITE_SERVER_URL: props.serverURL,
 		}).map(([key, value]) => ({ key, value, type: 'PLAINTEXT' }));
 
 		const environment = {

@@ -3,6 +3,7 @@ import 'dotenv/config';
 import * as cdk from 'aws-cdk-lib/core';
 import { AmplifyHostingStack } from '../lib/amplify-stack';
 import { CognitoStack } from '../lib/cognito-stack';
+import { BackendStack } from '../lib/backend-stack';
 
 // Defined in the .env file
 const repositoryUrl = process.env.REPOSITORY_URL;
@@ -14,10 +15,14 @@ const app = new cdk.App();
 
 const cognitoStack = new CognitoStack(app, 'TodoAppCognitoStack', {});
 
+const backendStack = new BackendStack(app, 'TodoAppBackendStack', {});
+
+
 const amplifyStack = new AmplifyHostingStack(app, 'TodoAppAmplifyHostingStack', {
     repositoryUrl,
     userPoolId: cognitoStack.userPoolId.value,
     userPoolClientId: cognitoStack.userPoolClientId.value,
     identityPoolId: cognitoStack.identityPoolId.value,
+    serverURL: backendStack.apiUrl.value
 });
 

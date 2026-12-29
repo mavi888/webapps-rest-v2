@@ -19,15 +19,16 @@ const realApi = {
       const session = await fetchAuthSession();
       const user = await getCurrentUser();
 
+      const idToken = session.tokens?.idToken;
+
       return {
         user: {
-          
           id: user.userId,
-          email: user.username,
-          name: user.signInDetails?.loginId || email,
+          email, // el que recibe loginUser
+          name: (idToken?.payload.name as string) ?? email,
           verified: true, 
         },
-        token: session.tokens?.idToken?.toString(),
+        token: idToken?.toString(),
       };
     } catch (error: any) {
       if (error.name === 'UserNotConfirmedException') {

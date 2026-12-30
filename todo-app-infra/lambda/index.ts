@@ -31,18 +31,18 @@ export const handler = async (event: any = {}): Promise<any> => {
             case 'GET':
                 console.log('GET all TODOs');
                 if (path === '/todos') {
-                    return getAllItems(userId);
+                    return await getAllItems(userId);
                 }
             case 'POST':
                 console.log('POST a new TODO');
                 if (path === '/todos') {
                     const body = JSON.parse(event.body);
-                    return createNewItem(body.title, userId);
+                    return await createNewItem(body.title, userId);
                 }
             case 'DELETE':
               // Handle DELETE /todos/{id} (delete specific todo)
               console.log('delete method');  
-              return deleteItem(event.pathParameters.id)
+              return await deleteItem(event.pathParameters.id)
             case 'PATCH':
             // TO IMPLEMENT
             default:

@@ -1,1 +1,8 @@
 .DS_Store
+todo-app-infra/cdk.out/
+todo-app-infra/lambda/node_modules/
+todo-app-infra/node_modules/
+todo-app-infra/.env
+.vscode/settings.json
+todo-app-infra/package-lock.json
+todo-app-infra/lambda/package-lock.json

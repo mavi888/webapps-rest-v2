@@ -31,18 +31,18 @@ export const handler = async (event: any = {}): Promise<any> => {
             case 'GET':
                 console.log('GET all TODOs');
                 if (path === '/todos') {
-                    return getAllItems(userId);
+                    return await getAllItems(userId);
                 }
             case 'POST':
                 console.log('POST a new TODO');
                 if (path === '/todos') {
                     const body = JSON.parse(event.body);
-                    return createNewItem(body.title, userId);
+                    return await createNewItem(body.title, userId);
                 }
             case 'DELETE':
               // Handle DELETE /todos/{id} (delete specific todo)
               console.log('delete method');  
-              return deleteItem(event.pathParameters.id, userId)
+              return await deleteItem(event.pathParameters.id, userId)
             case 'PATCH':
               // Handle PATCH /todos/{id} (update specific todo)
                 console.log('patch method') ;
@@ -50,10 +50,10 @@ export const handler = async (event: any = {}): Promise<any> => {
                 const body = JSON.parse(event.body);
                 if (body.title) {
                   console.log('updating item title');
-                  return updateItemTitle(event.pathParameters.id, body.title)
+                  return await updateItemTitle(event.pathParameters.id, body.title)
                 
                 } else if (body.completed == true || body.completed == false) {
-                  return completeItem(event.pathParameters.id, body.completed)
+                  return await completeItem(event.pathParameters.id, body.completed)
                 }
                 
                 // Neither title nor completed: nothing to update

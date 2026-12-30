@@ -50,10 +50,10 @@ export const handler = async (event: any = {}): Promise<any> => {
                 const body = JSON.parse(event.body);
                 if (body.title) {
                   console.log('updating item title');
-                  return updateItemTitle(event.pathParameters.id, body.title)
+                  return updateItemTitle(event.pathParameters.id, body.title, userId)
                 
                 } else if (body.completed == true || body.completed == false) {
-                  return completeItem(event.pathParameters.id, body.completed)
+                  return completeItem(event.pathParameters.id, body.completed, userId)
                 }
                 
                 // Neither title nor completed: nothing to update
@@ -174,12 +174,17 @@ async function deleteItem(todoId: string, userId: string) {
   return createResponse(200, itemKey)
 }
 
-async function updateItemTitle(todoId: string, title: string) {
+async function updateItemTitle(todoId: string, title: string, userId: string) {
   console.log('update item title');
 
   const item = await getItemFromGSI(todoId);
 
   if (!item) {
+    return createResponse(404, 'Item not found')
+  }
+
+  // Only the owner can modify the item. We return 404 so we don't reveal that it exists
+  if (item.userId !== userId) {
     return createResponse(404, 'Item not found')
   }
 
@@ -208,12 +213,17 @@ async function updateItemTitle(todoId: string, title: string) {
 }
 
 
-async function completeItem(todoId: string, completed: boolean) {
+async function completeItem(todoId: string, completed: boolean, userId: string) {
   console.log('complete item');
 
   const item = await getItemFromGSI(todoId);
 
   if (!item) {
+    return createResponse(404, 'Item not found')
+  }
+
+  // Only the owner can modify the item. We return 404 so we don't reveal that it exists
+  if (item.userId !== userId) {
     return createResponse(404, 'Item not found')
   }
 

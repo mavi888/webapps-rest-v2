@@ -25,10 +25,9 @@ export const handler = async (event: any = {}): Promise<any> => {
         console.log(httpMethod);
         console.log(path);
 
-         //FAKE USER ID
-         const userId = 'MR_FAKE';
-
-         switch (httpMethod) {
+        const userId = event.requestContext.authorizer?.claims['cognito:username'];
+        
+        switch (httpMethod) {
             case 'GET':
                 console.log('GET all TODOs');
                 if (path === '/todos') {
@@ -43,7 +42,7 @@ export const handler = async (event: any = {}): Promise<any> => {
             case 'DELETE':
               // Handle DELETE /todos/{id} (delete specific todo)
               console.log('delete method');  
-              return deleteItem(event.pathParameters.id)
+              return deleteItem(event.pathParameters.id, userId)
             case 'PATCH':
               // Handle PATCH /todos/{id} (update specific todo)
                 console.log('patch method') ;
@@ -141,14 +140,18 @@ async function getItemFromGSI(todoId: string) {
   return queryResponse.Items?.[0]
 }
 
-
-async function deleteItem(todoId: string) {
+async function deleteItem(todoId: string, userId: string) {
   console.log('delete item');
 
   // First we find this item in the GSI
   const item = await getItemFromGSI(todoId);
 
   if (!item) {
+    return createResponse(404, 'Item not found')
+  }
+
+  // Only the owner can modify the item. We return 404 so we don't reveal that it exists
+  if (item.userId !== userId) {
     return createResponse(404, 'Item not found')
   }
 
